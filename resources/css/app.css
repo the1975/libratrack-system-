@@ -6,6 +6,134 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-primary: #1646B8;
+    --color-primary-dark: #0B286B;
+    --color-primary-hover: #123B9C;
+    --color-primary-light: #EAF1FF;
+    --color-canvas: #F5F8FF;
+    --color-ink: #172554;
+    --color-muted: #64748B;
+    --color-line: #E2E8F0;
+    --color-success: #16A34A;
+    --color-warning: #D97706;
+    --color-danger: #DC2626;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: #F5F8FF;
+        color: #172554;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* Pola grid arsitektural halus untuk panel Login & Banner Dashboard */
+.lt-grid-bg {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+
+/* Micro-animations halus & tidak berlebihan */
+@keyframes ltFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ltChartDraw {
+    from {
+        stroke-dashoffset: 1400;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes ltPulseSoft {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.45;
+        transform: scale(1.25);
+    }
+}
+
+.lt-fade-up {
+    animation: ltFadeUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lt-delay-1 { animation-delay: 0.05s; }
+.lt-delay-2 { animation-delay: 0.10s; }
+.lt-delay-3 { animation-delay: 0.15s; }
+.lt-delay-4 { animation-delay: 0.20s; }
+
+.lt-card {
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.22s ease;
+}
+
+.lt-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -14px rgba(11, 40, 107, 0.16);
+    border-color: #CBD5E1;
+}
+
+.lt-btn {
+    transition: background-color 0.18s ease,
+                color 0.18s ease,
+                border-color 0.18s ease,
+                transform 0.14s ease,
+                box-shadow 0.18s ease;
+}
+
+.lt-btn:active {
+    transform: scale(0.98);
+}
+
+.lt-nav-link {
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.lt-nav-link:hover {
+    transform: translateX(2px);
+}
+
+.lt-chart-line {
+    stroke-dasharray: 1400;
+    animation: ltChartDraw 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.lt-pulse-dot {
+    animation: ltPulseSoft 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lt-fade-up,
+    .lt-chart-line,
+    .lt-pulse-dot {
+        animation: none !important;
+    }
+    .lt-card,
+    .lt-btn,
+    .lt-nav-link {
+        transition: none !important;
+        transform: none !important;
+    }
 }
