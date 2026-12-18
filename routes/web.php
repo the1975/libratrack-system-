@@ -2,7 +2,10 @@
 
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DeviceController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\VisitController;
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Support\Facades\Route;
 
@@ -40,8 +43,10 @@ Route::middleware('auth')->group(function () {
     Route::patch('/devices/{device}/toggle-status', [DeviceController::class, 'toggleStatus'])->name('devices.toggle-status');
     Route::post('/devices/{device}/regenerate-token', [DeviceController::class, 'regenerateToken'])->name('devices.regenerate-token');
 
-    // Placeholder sementara sebelum Tahap 5C-5E
-    Route::get('/visits', fn () => view('admin.placeholder', ['title' => 'Riwayat Kunjungan']))->name('visits.index');
-    Route::get('/reports', fn () => view('admin.placeholder', ['title' => 'Laporan']))->name('reports.index');
-    Route::get('/settings', fn () => view('admin.placeholder', ['title' => 'Pengaturan']))->name('settings.index');
+    // Modul 5C: Riwayat Kunjungan, Laporan & Pengaturan
+    Route::get('/visits', [VisitController::class, 'index'])->name('visits.index');
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
+    Route::put('/settings/profile', [SettingController::class, 'updateProfile'])->name('settings.profile.update');
+    Route::put('/settings/password', [SettingController::class, 'updatePassword'])->name('settings.password.update');
 });
