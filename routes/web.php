@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\VisitController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\PublicDisplayController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -14,6 +15,12 @@ Route::get('/', function () {
         ? redirect()->route('dashboard')
         : redirect()->route('login');
 });
+
+// Layar Kunjungan Mahasiswa (Display-only, tanpa login, bisa dibuka siapa saja)
+Route::get('/display', [PublicDisplayController::class, 'index'])->name('display.index');
+Route::get('/display/latest', [PublicDisplayController::class, 'latest'])
+    ->middleware('throttle:120,1')
+    ->name('display.latest');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');

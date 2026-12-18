@@ -137,3 +137,54 @@
         transform: none !important;
     }
 }
+
+/* Micro-animations layar kunjungan mahasiswa (display-only) */
+@keyframes ltSlideInRow {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+        background-color: #EAF1FF;
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        background-color: transparent;
+    }
+}
+
+@keyframes ltModalPopIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes ltProgressFill {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.lt-row-enter {
+    animation: ltSlideInRow 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lt-modal-pop {
+    animation: ltModalPopIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.lt-progress-bar {
+    transform-origin: left center;
+    animation: ltProgressFill 3.5s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lt-row-enter,
+    .lt-modal-pop,
+    .lt-progress-bar {
+        animation: none !important;
+    }
+}
