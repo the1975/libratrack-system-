@@ -10,7 +10,7 @@
 
         <div class="relative z-10">
             <div class="inline-flex items-center text-white">
-                <x-brand-logo class="w-10 h-10" />
+                <x-brand-logo class="w-14 h-14 drop-shadow-sm" />
             </div>
 
             <h1 class="mt-5 text-3xl font-bold tracking-tight text-white">LibraTrack</h1>

@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Layar Kunjungan — LibraTrack</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-unp.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -29,9 +30,7 @@
 
             {{-- Brand --}}
             <div class="relative z-10 flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-2xl bg-white text-[#1646B8] flex items-center justify-center shadow-sm shrink-0">
-                    <x-brand-logo class="w-7 h-7" />
-                </div>
+                <x-brand-logo class="w-11 h-11 drop-shadow-sm shrink-0" />
                 <span class="text-xl font-bold tracking-tight text-white">LibraTrack</span>
             </div>
 
