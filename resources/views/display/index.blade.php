@@ -27,12 +27,27 @@
             <div class="lt-grid-bg absolute inset-0 pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#3B82F6]/20 blur-3xl pointer-events-none"></div>
 
-            {{-- Brand --}}
-            <div class="relative z-10 flex items-center gap-3.5">
-                <div class="w-11 h-11 rounded-2xl bg-white text-[#1646B8] flex items-center justify-center shadow-sm shrink-0">
-                    <x-brand-logo class="w-7 h-7" />
+            {{-- Brand & Tombol Kembali ke Dashboard --}}
+            <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-white text-[#1646B8] flex items-center justify-center shadow-sm shrink-0">
+                        <x-brand-logo class="w-7 h-7" />
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-white">LibraTrack</span>
                 </div>
-                <span class="text-xl font-bold tracking-tight text-white">LibraTrack</span>
+
+                @auth
+                    <a
+                        href="{{ route('dashboard') }}"
+                        class="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 hover:bg-white/20 px-3.5 py-2 text-xs sm:text-sm font-medium text-white backdrop-blur-sm transition"
+                        title="Kembali ke Dashboard"
+                    >
+                        <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
+                        </svg>
+                        <span>Dashboard</span>
+                    </a>
+                @endauth
             </div>
 
             {{-- Jam & Tanggal Real-time --}}

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Dashboard') — LibraTrack</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-unp.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -18,6 +19,7 @@
             ['label' => 'Perangkat RFID', 'route' => 'devices.index', 'match' => 'devices.*'],
             ['label' => 'Riwayat Kunjungan', 'route' => 'visits.index', 'match' => 'visits.*'],
             ['label' => 'Laporan', 'route' => 'reports.index', 'match' => 'reports.*'],
+            ['label' => 'Display Monitor', 'url' => url('/display'), 'match' => 'display', 'external' => true],
             ['label' => 'Pengaturan', 'route' => 'settings.index', 'match' => 'settings.*'],
         ];
 
@@ -34,7 +36,7 @@
 
     <div class="min-h-screen flex">
         {{-- Sidebar Navigasi Kiri (Deep Navy #0B286B) --}}
-        <aside id="appSidebar" class="fixed inset-y-0 left-0 z-50 w-64 bg-[#0B286B] text-white flex flex-col justify-between transform -translate-x-full transition-transform duration-250 ease-out lg:translate-x-0 lg:static lg:shrink-0">
+        <aside id="appSidebar" class="lt-sidebar fixed inset-y-0 left-0 z-50 w-64 bg-[#0B286B] text-white flex flex-col justify-between transform -translate-x-full transition-transform duration-250 ease-out lg:translate-x-0 lg:static lg:shrink-0">
             <div>
                 {{-- Brand --}}
                 <div class="h-20 px-6 flex items-center justify-between border-b border-white/10">
@@ -55,35 +57,45 @@
                 {{-- Menu Utama --}}
                 <nav class="px-3.5 py-5 space-y-1.5" aria-label="Navigasi Utama">
                     @foreach ($navItems as $item)
-                        @php $active = request()->routeIs($item['match']); @endphp
+                        @php
+                            $active = request()->routeIs($item['match']);
+                            $href = $item['url'] ?? route($item['route']);
+                            $isExternal = !empty($item['external']);
+                        @endphp
                         <a
-                            href="{{ route($item['route']) }}"
+                            href="{{ $href }}"
+                            @if ($isExternal) target="_blank" rel="noopener noreferrer" @endif
                             class="lt-nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium {{ $active ? 'bg-[#1646B8] text-white shadow-sm' : 'text-blue-100/80 hover:bg-white/10 hover:text-white' }}"
                         >
-                            @switch($item['route'])
+                            @switch($item['match'])
                                 @case('dashboard')
                                     <svg class="w-[18px] h-[18px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
                                     </svg>
                                     @break
-                                @case('students.index')
+                                @case('students.*')
                                     <svg class="w-[18px] h-[18px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
                                     </svg>
                                     @break
-                                @case('devices.index')
+                                @case('devices.*')
                                     <svg class="w-[18px] h-[18px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z" />
                                     </svg>
                                     @break
-                                @case('visits.index')
+                                @case('visits.*')
                                     <svg class="w-[18px] h-[18px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                     </svg>
                                     @break
-                                @case('reports.index')
+                                @case('reports.*')
                                     <svg class="w-[18px] h-[18px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                                    </svg>
+                                    @break
+                                @case('display')
+                                    <svg class="w-[18px] h-[18px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 0 1-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0 1 15 18.257V17.25m6-12V15a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 15V5.25m18 0A2.25 2.25 0 0 0 18.75 3H5.25A2.25 2.25 0 0 0 3 5.25m18 0V12a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 12V5.25" />
                                     </svg>
                                     @break
                                 @default
@@ -118,7 +130,7 @@
             {{-- Topbar --}}
             <header class="sticky top-0 z-30 h-20 bg-white/95 backdrop-blur border-b border-[#E2E8F0] px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3 min-w-0">
-                    <button type="button" id="openSidebarBtn" class="lg:hidden p-2 rounded-xl border border-[#E2E8F0] text-[#172554] hover:bg-[#F5F8FF] cursor-pointer" aria-label="Buka menu">
+                    <button type="button" id="openSidebarBtn" class="lt-sidebar-toggle p-2 rounded-xl border border-[#E2E8F0] bg-white text-[#172554] hover:bg-[#F5F8FF] transition-colors cursor-pointer shrink-0" aria-label="Buka atau tutup menu">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
                         </svg>
@@ -182,12 +194,47 @@
         </div>
     </div>
 
+    <style>
+        .lt-sidebar-toggle {
+            display: inline-flex !important;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lt-sidebar {
+            transition: transform 0.25s ease, width 0.25s ease, padding 0.25s ease;
+        }
+
+        @media (min-width: 1024px) {
+            .lt-sidebar {
+                position: static !important;
+                transform: none !important;
+                width: 16rem !important;
+                flex-shrink: 0 !important;
+            }
+
+            body.lt-sidebar-collapsed .lt-sidebar {
+                width: 0 !important;
+                min-width: 0 !important;
+                overflow: hidden !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                border-right: 0 !important;
+            }
+        }
+    </style>
+
     <script>
     document.addEventListener('DOMContentLoaded', () => {
         const sidebar = document.getElementById('appSidebar');
         const backdrop = document.getElementById('sidebarBackdrop');
         const openBtn = document.getElementById('openSidebarBtn');
         const closeBtn = document.getElementById('closeSidebarBtn');
+
+        // Pulihkan kondisi sidebar desktop saat pindah halaman
+        if (window.innerWidth >= 1024 && localStorage.getItem('lt_sidebar_collapsed') === '1') {
+            document.body.classList.add('lt-sidebar-collapsed');
+        }
 
         function toggleDrawer(open) {
             if (!sidebar || !backdrop) return;
@@ -196,9 +243,27 @@
             backdrop.classList.toggle('pointer-events-none', !open);
         }
 
-        openBtn?.addEventListener('click', () => toggleDrawer(true));
+        openBtn?.addEventListener('click', () => {
+            if (window.innerWidth >= 1024) {
+                const isCollapsed = document.body.classList.toggle('lt-sidebar-collapsed');
+                localStorage.setItem('lt_sidebar_collapsed', isCollapsed ? '1' : '0');
+            } else {
+                const isClosed = sidebar.classList.contains('-translate-x-full');
+                toggleDrawer(isClosed);
+            }
+        });
+
         closeBtn?.addEventListener('click', () => toggleDrawer(false));
         backdrop?.addEventListener('click', () => toggleDrawer(false));
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 1024) {
+                backdrop?.classList.add('opacity-0', 'pointer-events-none');
+                sidebar?.classList.remove('-translate-x-full');
+            } else {
+                sidebar?.classList.add('-translate-x-full');
+            }
+        });
     });
     </script>
     @stack('scripts')
